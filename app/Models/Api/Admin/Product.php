@@ -145,6 +145,11 @@ class Product extends Model implements TranslatableContract
         return $this->hasMany(ProductVariant::class, 'product_id');
     }
 
+    public function galleries()
+    {
+        return $this->hasMany(ProductGallery::class, 'product_id')->orderBy('order');
+    }
+
 
 
     public function related()

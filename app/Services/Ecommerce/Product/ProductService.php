@@ -116,7 +116,7 @@ class ProductService
      */
     public function getProductDetails($id)
     {
-        $product = Product::with(['category', 'brand', 'industries'])
+        $product = Product::with(['category', 'brand', 'industries', 'galleries'])
             ->where('status', '!=', 'draft')
             ->where('id', $id)
             ->first();

@@ -36,6 +36,14 @@ class ProductDetailsResource extends JsonResource
             'has_options' => $this->has_options,
             'product_image' => $this->getImageUrl($this->product_image),
             'breadcrumb' => $this->getImageUrl($this->breadcrumb),
+            'gallery' => $this->whenLoaded('galleries', function () {
+                return $this->galleries->map(function ($gallery) {
+                    return [
+                        'id' => $gallery->id,
+                        'image' => $this->getImageUrl($gallery->image),
+                    ];
+                });
+            }),
             'status' => $defaultVaraintModel?->status,
             'stock' => (float) $defaultVaraintModel?->stock,
             'category' => $this->category?->title,
