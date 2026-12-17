@@ -43,7 +43,7 @@ class BlogStoreRequest extends FormRequest
             'small_des' => 'nullable|array',
             'small_des.*' => 'nullable|string|max:255',
             'des' => 'nullable|array',
-            'des.*' => 'nullable|string|max:5000',
+            'des.*' => 'nullable|string|max:50000',
             'faqs'   => 'nullable|array',
             'faqs.*' => [
                 'integer',
